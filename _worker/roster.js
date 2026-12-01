@@ -89,7 +89,10 @@ function payTable(data, name) {
   if (!p) return "";
   const rows = [["單剪數目", String(p.cuts)], ["底薪", money(p.base)], ["單剪拆帳", money(p.split)],
     [`假期上班${pr.holiday_note ? `（${esc(pr.holiday_note)}）` : ""}`, money(p.holiday)], ["小費", money(p.tips)],
-    ["大頭拆帳", money(p.bighead)], ["獎金", money(p.bonus)], ["合計", `<b>${money(p.total)}</b>`]];
+    ["大頭拆帳", money(p.bighead)],
+    ["獎金", money(p.bonus) + (p.bonus_note ? `<small class="mates">（${esc(p.bonus_note)}）</small>` : "")],
+    ...(p.deduct ? [["扣款", `−${money(Math.abs(p.deduct))}` + (p.deduct_note ? `<small class="mates">（${esc(p.deduct_note)}）</small>` : "")]] : []),
+    ["合計", `<b>${money(p.total)}</b>`]];
   return `<div class="ld"><div class="ldt">【上手屋 ${esc(pr.month)}工資】</div>
     <table>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table></div>`;
 }
