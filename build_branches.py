@@ -107,6 +107,7 @@ BRANCHES = [
                  ("assets/img/branch/nanjing-interior-2.jpg", "氹仔消防局店店內霓虹燈裝飾")],
          kw="氹仔快剪,氹仔剪頭髮,氹仔髮型屋,氹仔剪髮,消防局理髮,南京街,帝庭軒",
          title="氹仔消防局快剪 ‧ 單剪 $80 ‧ 南京街剪髮",
+         live_works=True,   # 12/30 燊哥開作品上載俾妙智莫 → /api/works?shop=nanjing
          live="nanjing"),   # SH04 路由器偵測師傅返工 → 頁頂「已開門」
     dict(slug="um", en="University of Macau", area="澳門大學", name="澳門大學店",
          addr="澳門大學　大學大馬路薈萃坊商場 S8 座 2 樓 2011 室（超級市場對面）",

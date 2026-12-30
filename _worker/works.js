@@ -1,11 +1,11 @@
-// 師傅作品（2026-10-16 用戶要求；只限海上居＝網站寰宇天下店、澳門大學店）
+// 師傅作品（2026-10-16 用戶要求；海上居＝網站寰宇天下店、澳門大學店；12/30 加消防局店）
 //   師傅專屬連結頁「上載作品」：相（手機縮細先上）或者一條短片（分段上載）＋做咗咩／客人原本嘅問題／點樣幫客解決
 //   → KV work:<id>（status new→uploaded）→ NAS 容器 salon-works-sync 拉原檔、ffmpeg 轉 720p mp4＋封面
 //   → PUT 返 wmedia:<id>:<檔> → status pending → 老闆連結「作品」分頁批准 → live → 分店頁 /api/works?shop= 顯示
 // KV：work:<id> JSON；workidx = [id..]（新→舊）；wraw:<id>:<k> 原檔（14 日 TTL，NAS 處理完即刪）；wmedia:<id>:<f> 網站用檔
-// 公開：GET /api/works?shop=universe|um；GET /w/<id>/<f>（媒體，支援 Range，pending 都出得——老闆預覽要用；id 隨機 16 位）
-export const WORK_SHOPS = { 海上居: "universe", 澳門大學: "um" };
-const SHOP_NAME = { universe: "寰宇天下店", um: "澳門大學店" };
+// 公開：GET /api/works?shop=universe|um|nanjing；GET /w/<id>/<f>（媒體，支援 Range，pending 都出得——老闆預覽要用；id 隨機 16 位）
+export const WORK_SHOPS = { 海上居: "universe", 澳門大學: "um", 消防: "nanjing" };
+const SHOP_NAME = { universe: "寰宇天下店", um: "澳門大學店", nanjing: "消防局店" };
 const PART = 20 * 1024 * 1024;     // 短片每段 20MB（KV 單值上限 25MB）
 const VIDEO_MAX = 300 * 1024 * 1024, PHOTO_MAX = 8;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -104,7 +104,7 @@ export async function workApi(env, data, name, isBoss, b) {
     w.status = b.status; w.reviewed = nowMo(); await putWork(env, w);
     return json({ ok: true });
   }
-  if (isBoss || !canWork(data, name)) return json({ error: "呢個功能淨係開俾海上居、澳大師傅" }, 403);
+  if (isBoss || !canWork(data, name)) return json({ error: "呢個功能淨係開俾海上居、澳大、消防局師傅" }, 403);
   if (b.op === "new") {
     if (!WORK_SHOPS[b.shop]) return json({ error: "舖頭唔啱" }, 400);
     if (!b.consent) return json({ error: "要客人同意先上得網" }, 400);
